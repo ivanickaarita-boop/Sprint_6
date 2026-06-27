@@ -1,9 +1,9 @@
-target/
-.idea/
-.vscode/
-*.iml
+.venv/
+__pycache__/
+.pytest_cache/
 
-.allure/
 allure-results/
+.allure/
 
-*.class
+*.pyc.vscode/
+.vscode/
