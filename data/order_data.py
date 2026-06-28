@@ -9,7 +9,7 @@ ORDER_DATA = [
         "rental_period": "сутки",
         "colour": "чёрный жемчуг",
         "comment": "Позвонить за час",
-        "use_top_button": True,
+        "order_button_method": "click_top_order_button",
     },
     {
         "name": "Пётр",
@@ -21,6 +21,6 @@ ORDER_DATA = [
         "rental_period": "двое суток",
         "colour": "серая безысходность",
         "comment": "Оставить у подъезда",
-        "use_top_button": False,
+        "order_button_method": "click_bottom_order_button",
     },
 ]

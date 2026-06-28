@@ -9,15 +9,13 @@ from pages.order_success_page import OrderSuccessPage
 
 @allure.feature("Заказ самоката")
 class TestOrder:
+    @allure.title("Проверка успешного оформления заказа")
     @pytest.mark.parametrize("order_data", ORDER_DATA)
     def test_order_should_be_created(self, driver, order_data):
         main_page = MainPage(driver)
         main_page.accept_cookies()
 
-        if order_data["use_top_button"]:
-            main_page.click_top_order_button()
-        else:
-            main_page.click_bottom_order_button()
+        getattr(main_page, order_data["order_button_method"])()
 
         order_page = OrderPage(driver)
         order_page.fill_first_order_page(

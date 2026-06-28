@@ -1,8 +1,7 @@
 import pytest
 from selenium import webdriver
 
-
-BASE_URL = "https://qa-scooter.praktikum-services.ru/"
+from data.urls import BASE_URL
 
 
 @pytest.fixture

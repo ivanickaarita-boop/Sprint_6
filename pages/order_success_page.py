@@ -1,14 +1,12 @@
+import allure
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+
+from pages.base_page import BasePage
 
 
-class OrderSuccessPage:
-    def __init__(self, driver):
-        self.driver = driver
-        self.wait = WebDriverWait(driver, 10)
-
+class OrderSuccessPage(BasePage):
     success_modal = (By.XPATH, ".//div[contains(text(), 'Заказ оформлен')]")
 
+    @allure.step("Проверить, что заказ создан")
     def is_order_created(self):
-        return self.wait.until(EC.visibility_of_element_located(self.success_modal)).is_displayed()
+        return self.is_element_displayed(self.success_modal)
